@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>巴塔哥尼亞15天・日系繪本行程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFCF6; --ink:#3E3A39; --coral:#D96C5F; --yellow:#F6D27A;
+  --blue:#A8D3E6; --green:#B9DAA5; --pink-soft:#FBE3DC; --blue-soft:#E2F1F8;
+  --green-soft:#EAF4DF; --yellow-soft:#FDF3D3; --muted:#8A837F; --line:3px solid var(--ink);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px; line-height:1.7; padding-bottom:96px;}
+a{color:inherit;}
+.nav{position:fixed; top:0; left:0; right:0; z-index:50; background:var(--paper);
+  border-bottom:var(--line); display:flex; gap:6px; padding:10px 10px 8px; overflow-x:auto;
+  scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nav button{flex:1 0 auto; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink);
+  background:#fff; border:var(--line); border-radius:999px; padding:7px 14px; cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink); transition:transform .12s ease, background .12s ease;}
+.nav button:active{transform:translate(2px,2px); box-shadow:0 0 0 var(--ink);}
+.nav button.on{background:var(--yellow);}
+.wrap{max-width:640px; margin:0 auto; padding:68px 14px 0;}
+section{display:none;}
+section.on{display:block; animation:pop .35s ease;}
+@keyframes pop{0%{transform:scale(.96); opacity:.4;} 60%{transform:scale(1.015);} 100%{transform:scale(1); opacity:1;}}
+h1{font-size:30px; line-height:1.3; margin:8px 0 4px;}
+h2{font-size:21px; margin:26px 0 10px; display:flex; align-items:center; gap:8px;}
+h2 .dot{width:14px; height:14px; border-radius:50%; border:var(--line); flex:none;}
+.sub{color:var(--muted); font-size:14px; margin:0 0 14px;}
+.card{background:#fff; border:var(--line); border-radius:22px; padding:16px; margin:12px 0;
+  box-shadow:4px 4px 0 var(--ink);}
+.card.coral{background:var(--pink-soft);}
+.card.blue{background:var(--blue-soft);}
+.card.green{background:var(--green-soft);}
+.card.yellow{background:var(--yellow-soft);}
+.card h3{margin:0 0 8px; font-size:18px;}
+.card p{margin:6px 0; font-size:15px;}
+.small{font-size:13px; color:var(--muted);}
+.tag{display:inline-block; font-size:13px; font-weight:700; border:2.5px solid var(--ink);
+  border-radius:999px; padding:2px 10px; margin:2px 4px 2px 0; background:#fff;}
+.tag.blue{background:var(--blue);} .tag.green{background:var(--green);}
+.tag.coral{background:var(--coral); color:#fff;} .tag.yellow{background:var(--yellow);}
+.tag.purple{background:#D9C8F0;}
+.star{color:#E8833A; font-weight:700;}
+.hero{border:var(--line); border-radius:26px; overflow:hidden; background:var(--blue-soft);
+  box-shadow:4px 4px 0 var(--ink); margin:6px 0 14px;}
+.hero svg{display:block; width:100%; height:auto;}
+.floaty{animation:floaty 5s ease-in-out infinite;}
+.floaty2{animation:floaty 6.5s ease-in-out infinite reverse;}
+@keyframes floaty{0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);}}
+.count{display:flex; gap:8px; margin:10px 0 4px;}
+.count .cell{flex:1; background:#fff; border:var(--line); border-radius:16px; text-align:center;
+  padding:8px 2px; box-shadow:3px 3px 0 var(--ink);}
+.count .n{font-size:26px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums;}
+.count .u{font-size:12px; color:var(--muted);}
+input[type="date"]{font-family:inherit; font-size:15px; color:var(--ink); background:#fff;
+  border:var(--line); border-radius:12px; padding:8px 10px; box-shadow:2px 2px 0 var(--ink);}
+.btn{display:inline-block; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink);
+  background:var(--yellow); border:var(--line); border-radius:999px; padding:8px 18px; cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink); text-decoration:none; margin:4px 4px 4px 0;}
+.btn:active{transform:translate(2px,2px); box-shadow:0 0 0 var(--ink);}
+.btn.blue{background:var(--blue);} .btn.green{background:var(--green);} .btn.coral{background:var(--coral); color:#fff;}
+.btn.white{background:#fff;}
+.days{display:flex; gap:8px; overflow-x:auto; padding:6px 2px 12px; scrollbar-width:none;}
+.days::-webkit-scrollbar{display:none;}
+.days button{flex:0 0 auto; font-family:inherit; font-size:14px; font-weight:700; color:var(--ink);
+  background:#fff; border:var(--line); border-radius:16px; padding:8px 12px; cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink); text-align:center; line-height:1.4;}
+.days button small{display:block; font-size:11px; color:var(--muted); font-weight:400;}
+.days button.on{background:var(--coral); color:#fff;}
+.days button.bounce{animation:bounce .45s ease;}
+@keyframes bounce{0%{transform:scale(1);} 40%{transform:scale(1.14) rotate(-2deg);} 70%{transform:scale(.96);} 100%{transform:scale(1);}}
+.tl{list-style:none; margin:10px 0 0; padding:0 0 0 14px; border-left:3px dashed var(--ink);}
+.tl li{position:relative; padding:0 0 14px 16px; font-size:15px;}
+.tl li:last-child{padding-bottom:2px;}
+.tl li::before{content:""; position:absolute; left:-24px; top:6px; width:12px; height:12px;
+  border-radius:50%; background:var(--yellow); border:2.5px solid var(--ink);}
+.tl .t{font-weight:700; font-variant-numeric:tabular-nums; margin-right:6px;}
+.tl .must{font-size:12px; font-weight:700; color:#fff; background:#E8833A; border:2px solid var(--ink);
+  border-radius:999px; padding:0 7px; margin-left:4px; white-space:nowrap;}
+.note{font-size:14px; background:var(--yellow-soft); border:2.5px dashed var(--ink);
+  border-radius:14px; padding:10px 12px; margin:10px 0 0; line-height:1.8;}
+.stops{margin-top:12px; font-size:14px; line-height:2;}
+.stops a{color:#2B6CB0; text-decoration:underline; text-underline-offset:3px;}
+.prog{height:18px; border:var(--line); border-radius:999px; background:#fff; overflow:hidden; margin:8px 0 4px;}
+.prog i{display:block; height:100%; background:var(--green); transition:width .3s ease;}
+.chk{list-style:none; margin:8px 0 0; padding:0;}
+.chk li{display:flex; gap:10px; align-items:flex-start; padding:9px 2px; border-bottom:2px dashed #E8E0D5;
+  cursor:pointer; font-size:15px;}
+.chk li:last-child{border-bottom:none;}
+.chk .box{flex:none; width:24px; height:24px; border:var(--line); border-radius:8px; background:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; margin-top:1px;}
+.chk li.done .box{background:var(--green);}
+.chk li.done .txt{color:var(--muted); text-decoration:line-through;}
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:10px;}
+.grid a{display:flex; align-items:center; gap:8px; background:#fff; border:var(--line); border-radius:16px;
+  padding:12px; text-decoration:none; font-weight:700; font-size:15px; box-shadow:3px 3px 0 var(--ink);}
+.grid a:active{transform:translate(2px,2px); box-shadow:0 0 0 var(--ink);}
+.grid .ic{width:34px; height:34px; flex:none; border:2.5px solid var(--ink); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:18px; background:var(--yellow-soft);}
+.jpy{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;}
+.jpy input{font-family:inherit; font-size:16px; width:130px; color:var(--ink); background:#fff;
+  border:var(--line); border-radius:12px; padding:8px 10px; box-shadow:2px 2px 0 var(--ink);}
+.jpy .out{font-weight:700; font-size:18px;}
+.foot{text-align:center; color:var(--muted); font-size:13px; margin-top:28px;}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation:none !important; transition:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <button data-sec="home" class="on">首頁</button>
+  <button data-sec="trip">行程</button>
+  <button data-sec="lists">清單</button>
+  <button data-sec="tools">工具</button>
+  <button data-sec="info">資訊</button>
+</nav>
+<div class="wrap">
+
+<!-- ============ 首頁 ============ -->
+<section id="sec-home" class="on">
+  <div class="hero">
+    <svg viewBox="0 0 640 300" role="img" aria-label="巴塔哥尼亞 Fitz Roy 與伊瓜蘇瀑布手繪插圖">
+      <rect width="640" height="300" fill="#E2F1F8"/>
+      <circle cx="540" cy="56" r="30" fill="#F6D27A" stroke="#3E3A39" stroke-width="5"/>
+      <g class="floaty" fill="#FFFFFF" stroke="#3E3A39" stroke-width="4">
+        <ellipse cx="150" cy="52" rx="52" ry="20"/><ellipse cx="200" cy="42" rx="40" ry="18"/>
+      </g>
+      <path d="M330 250 L400 70 L430 150 L470 50 L510 160 L560 90 L640 230 L640 300 L330 300 Z" fill="#8FA8B8" stroke="#3E3A39" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M392 96 L400 70 L408 96 L404 88 L400 98 L396 88 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M460 76 L470 50 L480 76 L476 68 L470 78 L464 68 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M548 116 L560 90 L572 116 L568 108 L560 118 L552 108 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M0 250 Q160 230 320 248 T640 244 V300 H0 Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="5"/>
+      <path d="M0 272 Q200 252 420 270 T640 264 V300 H0 Z" fill="#7FB8D4" stroke="#3E3A39" stroke-width="5"/>
+      <g stroke="#3E3A39" stroke-width="4">
+        <path d="M60 180 L60 250 M100 180 L100 250 M140 180 L140 250" stroke="#7FB8D4" stroke-width="10" stroke-linecap="round"/>
+        <path d="M40 180 Q100 168 160 180 L160 196 Q100 184 40 196 Z" fill="#B9DAA5" stroke-linejoin="round"/>
+        <path d="M80 196 Q80 230 74 250 M120 196 Q120 228 126 250" fill="none" stroke="#A8D3E6" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g class="floaty2" fill="#FFFFFF" stroke="#3E3A39" stroke-width="4">
+        <ellipse cx="420" cy="48" rx="42" ry="15"/>
+      </g>
+      <g stroke="#3E3A39" stroke-width="4" fill="#B9DAA5">
+        <path d="M500 250 l14 -34 l14 34 Z"/><path d="M530 252 l12 -28 l12 28 Z"/>
+      </g>
+      <path d="M0 282 H640" stroke="#3E3A39" stroke-width="5"/>
+    </svg>
+  </div>
+  <h1>巴塔哥尼亞＋伊瓜蘇 15 天</h1>
+  <p class="sub">洛杉磯 → 伊瓜蘇瀑布 → El Calafate → El Chaltén → 百內國家公園 W Trek → 洛杉磯</p>
+  <div>
+    <span class="tag yellow">15 天 14 晚</span><span class="tag blue">全程大眾運輸</span><span class="tag green">不開車</span><span class="tag coral">W Trek 5 天</span>
+  </div>
+  <div class="card yellow">
+    <h3>⏳ 出發倒數</h3>
+    <div class="count" id="count">
+      <div class="cell"><div class="n" id="cd-d">–</div><div class="u">天</div></div>
+      <div class="cell"><div class="n" id="cd-h">–</div><div class="u">小時</div></div>
+      <div class="cell"><div class="n" id="cd-m">–</div><div class="u">分鐘</div></div>
+      <div class="cell"><div class="n" id="cd-s">–</div><div class="u">秒</div></div>
+    </div>
+    <p id="cd-label" class="small">還沒設定出發日，點下面選一天，倒數就開始跑。</p>
+    <p><input type="date" id="dep-date"> <span class="small">出發日存在這支手機</span></p>
+    <p>🕰️ 阿根廷／智利時間 <b id="jptime">–</b></p>
+  </div>
+  <div class="card blue">
+    <h3>✈️ 航班資訊</h3>
+    <p><b>去程</b>　LAX → 布宜諾斯艾利斯 EZE（轉機一次，利馬最快約 14 小時 35 分），隔天早上到；當天下午 AEP → IGR 伊瓜蘇<br><span class="tag coral">待定</span><span class="small">機票還沒訂，D1 行程照早上抵達 EZE、傍晚飛 IGR 排</span></p>
+    <p><b>回程</b>　FTE → EZE → LAX（轉機一次，隔天清晨抵達洛杉磯，第 16 天）<br><span class="tag coral">待定</span><span class="small">建議買開口票，洛杉磯進、El Calafate 出</span></p>
+    <p class="small">訂好後點下面按鈕，把航班填進來：</p>
+    <button class="btn white" onclick="editFlight('去程航班', 'flight-out')">✏️ 填去程航班</button>
+    <button class="btn white" onclick="editFlight('回程航班', 'flight-back')">✏️ 填回程航班</button>
+    <p id="flight-out" class="small"></p>
+    <p id="flight-back" class="small"></p>
+  </div>
+  <div class="card green">
+    <h3>🗺️ 怎麼玩</h3>
+    <p>南美最經典的三種風景一次看完：伊瓜蘇瀑布（阿根廷側＋巴西側）、Los Glaciares 國家公園（莫雷諾冰川＋Fitz Roy，這趟已經包含在內）、智利百內國家公園 W Trek 五天四夜（Grey 冰川、法國谷、日出三塔）。全程大眾運輸不開車：飛機＋巴士＋遊船＋雙腳。</p>
+    <p>季節是 10 月到 4 月，12 月到 2 月是旺季、白天最長（12 月日落晚上 10 點後）、氣溫 10–20°C；伊瓜蘇是亞熱帶，全年都熱、12 月到 3 月最濕熱。</p>
+  </div>
+  <div class="card coral">
+    <h3>⚠️ 出發前必看的三件事</h3>
+    <p><b>1. 惡魔之喉關閉中：</b>阿根廷側的惡魔之喉步道 2026 年 8 月 3 日因洪水拆除、關閉，截至 2026 年 11 月 5 日未公布重開日期。出發前上 iguazuargentina.com 確認；上環線、下環線照常開放。</p>
+    <p><b>2. 巴西電子簽證：</b>美國護照進巴西（D3 巴西側）需要 e-visa，US$80.90，線上申請，通常 48–72 小時，最長 10 個工作天，務必提前辦好。</p>
+    <p><b>3. W Trek 山屋是關鍵路徑：</b>百內每晚都要先訂好床位（rangers 會查），Vértice 和 Las Torres 兩個系統分開訂，Chileno 最先賣完。日期一確定就先搶山屋，其他都可以慢慢來。</p>
+  </div>
+</section>
+
+<!-- ============ 行程 ============ -->
+<section id="sec-trip">
+  <h2><span class="dot" style="background:var(--coral)"></span>每日行程</h2>
+  <p class="sub">點日期切換，<span class="star">★ 必去</span> 是這天不能錯過的。</p>
+  <div class="days" id="day-pills"></div>
+  <div id="day-body"></div>
+</section>
+
+<!-- ============ 清單 ============ -->
+<section id="sec-lists">
+  <h2><span class="dot" style="background:var(--green)"></span>出發前待辦</h2>
+  <div class="card">
+    <p><b id="pre-count"></b></p>
+    <div class="prog"><i id="pre-bar" style="width:0%"></i></div>
+    <ul class="chk" id="pre-list"></ul>
+  </div>
+  <h2><span class="dot" style="background:var(--blue)"></span>行李清單</h2>
+  <div class="card">
+    <p><b id="pack-count"></b></p>
+    <div class="prog"><i id="pack-bar" style="width:0%"></i></div>
+    <ul class="chk" id="pack-list"></ul>
+  </div>
+  <p class="small">打勾存在這支手機，關掉重開還在。</p>
+</section>
+
+<!-- ============ 工具 ============ -->
+<section id="sec-tools">
+  <h2><span class="dot" style="background:var(--yellow)"></span>找我附近的</h2>
+  <p class="sub">點一個，直接開 Google 地圖搜附近的地點。</p>
+  <div class="grid" id="near-grid"></div>
+  <h2><span class="dot" style="background:var(--blue)"></span>貨幣換算</h2>
+  <div class="card blue">
+    <p class="small">三國三種貨幣，匯率自己改，存在這支手機。2026 年參考匯率：ARS 約 0.0007、CLP 約 0.0011、BRL 約 0.185。</p>
+    <div class="jpy">
+      <input type="number" id="ars-in" placeholder="阿根廷披索 ARS" inputmode="numeric">
+      <span>× 匯率</span>
+      <input type="number" id="ars-rate" value="0.0007" step="0.0001" style="width:90px">
+      <span class="out" id="ars-out"></span>
+    </div>
+    <div class="jpy">
+      <input type="number" id="clp-in" placeholder="智利披索 CLP" inputmode="numeric">
+      <span>× 匯率</span>
+      <input type="number" id="clp-rate" value="0.0011" step="0.0001" style="width:90px">
+      <span class="out" id="clp-out"></span>
+    </div>
+    <div class="jpy">
+      <input type="number" id="brl-in" placeholder="巴西雷亞爾 BRL" inputmode="numeric">
+      <span>× 匯率</span>
+      <input type="number" id="brl-rate" value="0.185" step="0.005" style="width:90px">
+      <span class="out" id="brl-out"></span>
+    </div>
+  </div>
+  <h2><span class="dot" style="background:var(--coral)"></span>緊急聯絡</h2>
+  <div class="card coral">
+    <p>🇦🇷 阿根廷緊急電話 <a href="tel:911"><b>911</b></a></p>
+    <p>🇨🇱 智利警察 <a href="tel:133"><b>133</b></a>　救護車 <a href="tel:131"><b>131</b></a></p>
+    <p>🇧🇷 巴西警察 <a href="tel:190"><b>190</b></a>　救護車 <a href="tel:192"><b>192</b></a></p>
+    <p><a class="btn white" href="https://www.google.com/maps/search/美國駐布宜諾斯艾利斯大使館" target="_blank" rel="noopener">🗺️ 美國駐布宜諾斯艾利斯大使館位置</a></p>
+  </div>
+</section>
+
+<!-- ============ 資訊 ============ -->
+<section id="sec-info">
+  <h2><span class="dot" style="background:var(--green)"></span>交通票券</h2>
+  <div class="card green">
+    <p><b>El Calafate → El Chaltén 巴士</b>：一天 7 班（08:00、10:00、11:00、12:30、15:00、16:30、18:00），約 3 小時，ARS 70,000 單程。Cal Tur、Chaltén Travel、TAQSA 三家。</p>
+    <p><b>El Calafate → Puerto Natales 跨國巴士</b>：約 5–6 小時（含邊境），Bus-Sur、Marga Taqsa、Turismo Zaahj，約 US$40–55；旺季先訂。</p>
+    <p><b>Puerto Natales → 百內國家公園巴士</b>：約 2 小時到 Laguna Amarga、2.5 小時到 Pudeto，約 CLP 14,000–18,000／單程；班次約 07:00 和 14:30。</p>
+    <p><b>Pehoé 湖遊船</b>：Pudeto ↔ Paine Grande，約 30 分，約 US$40 單程，Hielos Patagónicos 營運，先訂票；風大可能停開。</p>
+    <p><b>Laguna Amarga → Welcome Center 接駁</b>：約 CLP 4,500，現金支付。</p>
+    <p><b>國內線飛機</b>：EZE→FTE 直飛約 3 小時 20 分（Aerolíneas Argentinas，早上班次多）；AEP→IGR 直飛 1 小時 55 分。</p>
+  </div>
+  <h2><span class="dot" style="background:var(--yellow)"></span>重要預約時程</h2>
+  <div class="card yellow">
+    <p>🏕️ <b>W Trek 山屋</b>：Vértice（Grey、Paine Grande）和 Las Torres（Los Cuernos、Chileno）分開訂，日期一確定就先搶，Chileno 最先賣完；建議提前 4–6 個月。</p>
+    <p>🎟️ <b>百內門票</b>：pasesparques.cl 線上買，至少提前 24 小時；2 天以上 CLP 48,500，1 天 CLP 32,400。</p>
+    <p>🎟️ <b>Los Glaciares 門票</b>：北區（El Chaltén）外國成人 ARS 50,000／天，線上買；莫雷諾冰川另外計費。</p>
+    <p>🎟️ <b>Iguazu 門票</b>：阿根廷側 ARS 60,000，72 小時內第二天半價；巴西側另外買票。</p>
+    <p>🛂 <b>巴西 e-visa</b>：US$80.90，線上申請，通常 48–72 小時，最長 10 個工作天。</p>
+    <p>🚌 <b>跨國巴士</b>：El Calafate → Puerto Natales 旺季先訂；D9 的銜接很緊，訂票時確認班次。</p>
+    <p>🏨 <b>旺季住宿</b>：12 月到 2 月，El Chaltén 青旅和 Puerto Natales 旅館都很搶手，提早 2–3 個月訂。</p>
+  </div>
+  <h2><span class="dot" style="background:var(--blue)"></span>行前提醒</h2>
+  <div class="card blue">
+    <p>🛂 <b>護照與簽證</b>：美國護照進阿根廷、智利免簽；進巴西要 e-visa。護照效期 6 個月以上。</p>
+    <p>💰 <b>三種貨幣</b>：阿根廷披索 ARS、智利披索 CLP、巴西雷亞爾 BRL。美元現金＋信用卡為主，偏遠地區（巴士站費、接駁車）備小額當地現金。</p>
+    <p>🌬️ <b>巴塔哥尼亞的天氣</b>：風大、多變，一天四季，洋蔥式穿法＋防風防水外套是基本配備；Fitz Roy 和三塔都不是天天露臉，行程留了緩衝日。</p>
+    <p>☀️ <b>伊瓜蘇</b>：亞熱帶，濕熱多雨，防水外套＋防水袋；12 月到 3 月最熱。</p>
+    <p>⚠️ <b>惡魔之喉</b>：2026 年 8 月 3 日起關閉，截至 2026 年 11 月 5 日未公布重開日期，出發前上 iguazuargentina.com 確認。</p>
+    <p>📵 <b>山上沒訊號</b>：W Trek 山屋有 Wi-Fi 但很慢又貴；每天的行程和住宿資訊先存在手機裡。</p>
+    <p>💵 <b>所有票價／時刻都是 2026 年數字</b>，訂票時再確認一次；航班時間是當季代表班表，不是特定日期的時刻表。</p>
+  </div>
+</section>
+
+<p class="foot">巴塔哥尼亞＋伊瓜蘇 15 天・日系繪本行程 — 資料存在這支手機，不上傳。</p>
+</div>
+<script>
+var DAYS=[{"day": "D1", "place": "洛杉磯 → 伊瓜蘇", "title": "Day 1　LAX 出發 → 布宜諾斯艾利斯 → 伊瓜蘇", "tags": [["✈️ 國際線", "blue"], ["轉機一次", "yellow"], ["當天飛伊瓜蘇", "green"]], "transport": "LAX → 布宜諾斯艾利斯 EZE，轉機一次（利馬最快，全程約 14 小時 35 分；邁阿密／休士頓／達拉斯也可以），長程段是夜航，隔天早上抵達 EZE。接著轉機去伊瓜蘇：EZE→IGR AR1772 07:50→09:45，或 AEP→IGR AR1790 17:35→19:30（AEP 是市區的 Aeroparque 機場，從 EZE 過去約 1 小時）。", "timeline": [["前一晚", "LAX 出發（利馬轉機最快，約 14.5 小時）", 1], ["早上", "抵達布宜諾斯艾利斯 EZE → 轉往 AEP（約 1 小時車程）", 0], ["17:35", "AEP → IGR 伊瓜蘇（AR1790，約 1 小時 55 分）", 1], ["19:30", "抵達 Puerto Iguazú，巴士／計程車進市區 → 飯店", 0]], "notes": ["LAX→EZE 沒有直飛，一定要轉機一次；利馬轉機總時數最短，邁阿密班次最多。", "EZE 早上抵達、AEP 下午出發的組合最順；如果國際線延誤，AR1790 17:35 還有緩衝。萬一接不上，當天就住布宜諾斯艾利斯一晚，隔天一早再飛 IGR。", "阿根廷時間比洛杉磯快 5 小時（夏令時差）；伊瓜蘇和布宜諾斯艾利斯同一時區。"], "stay": "Puerto Iguazú：Loi Suites Iguazú 或 Iguazú Grand（建議、可改）", "stops": [["洛杉磯 LAX", 33.9416, -118.4085], ["布宜諾斯艾利斯 EZE", -34.8222, -58.5358], ["Aeroparque AEP", -34.5592, -58.4156], ["伊瓜蘇 IGR", -25.7373, -54.4734], ["Puerto Iguazú 市區", -25.5972, -54.5786]]}, {"day": "D2", "place": "伊瓜蘇（阿根廷側）", "title": "Day 2　伊瓜蘇瀑布・阿根廷側全日", "tags": [["瀑布", "blue"], ["國家公園", "green"], ["全日健行", "coral"]], "transport": "Puerto Iguazú 市區 → 伊瓜蘇國家公園（巴士約 30 分）。園內有生態小火車接駁各環線入口。門票：外國成人 ARS 60,000（2026 年 6 月起），72 小時內第二天半價。開園 08:00–18:00。", "timeline": [["08:00", "進園 → 生態小火車到上環線入口", 0], ["09:00", "上環線 Upper Circuit（約 1.7 公里，瀑布頂端俯瞰）", 1], ["11:00", "下環線 Lower Circuit（約 1.4 公里，近距離看瀑布＋彩虹）", 1], ["13:00", "園內午餐＋休息", 0], ["14:30", "聖馬丁島步道（視水位開放）或大冒險快艇（可選，自費）", 0], ["16:30", "惡魔之喉 Garganta del Diablo（視開放狀況）", 1], ["18:00", "回 Puerto Iguazú，晚餐", 0]], "notes": ["⚠️ 惡魔之喉步道 2026 年 8 月 3 日因洪水拆除、關閉，截至 2026 年 11 月 5 日未公布重開日期。出發前務必上 iguazuargentina.com 確認最新狀況；上環線、下環線目前都開放。", "阿根廷側是瀑布的主場：270 多道瀑布、步道總長比巴西側長很多，這天是全程最潮濕的一天，防水外套＋防水袋必備。", "門票第二天半價（72 小時內），D3 如果想再進阿根廷側可以用同一張票。", "想住園區裡面：Gran Meliá Iguazú 就在國家公園內，貴一點但一早就能進園；這趟三晚都住鎮上，來回也很方便。"], "stay": "Puerto Iguazú：Loi Suites Iguazú 或 Iguazú Grand（建議、可改）", "stops": [["伊瓜蘇國家公園入口", -25.6953, -54.4367], ["上環線 Upper Circuit", -25.6917, -54.4428], ["下環線 Lower Circuit", -25.6897, -54.4403], ["惡魔之喉", -25.6953, -54.4367], ["Puerto Iguazú 市區", -25.5972, -54.5786]]}, {"day": "D3", "place": "伊瓜蘇（巴西側）", "title": "Day 3　伊瓜蘇瀑布・巴西側 ＋ 飛鳥園", "tags": [["瀑布全景", "blue"], ["跨境", "yellow"], ["半日輕鬆", "green"]], "transport": "Puerto Iguazú → 巴西 Foz do Iguaçu（巴士約 30 分，過境要帶護照）。巴西側園區步道約 1.5 公里（全景步道，2–3 小時），下午走路去旁邊的 Parque das Aves 飛鳥園。", "timeline": [["08:30", "巴士過境到巴西 Foz do Iguaçu（帶護照）", 0], ["09:30", "巴西側伊瓜蘇國家公園，全景步道（1.5 公里）", 1], ["11:30", "魔鬼咽喉觀景台（巴西側看惡魔之喉正面全景）", 1], ["13:00", "Foz 市區午餐", 0], ["14:30", "Parque das Aves 飛鳥園（金剛鸚鵡、巨嘴鳥，可走進鳥舍）", 1], ["17:00", "巴士回 Puerto Iguazú", 0], ["18:30", "Puerto Iguazú 晚餐（阿根廷牛排）", 0]], "notes": ["⚠️ 美國護照進巴西需要電子簽證 e-visa（US$80.90，線上申請，通常 48–72 小時，最長 10 個工作天）。一定要在出發前辦好，過境時會查。", "巴西側只有一條全景步道，但看的是整面瀑布牆的正面，最適合拍照；阿根廷側是走進瀑布裡面，兩邊感覺完全不同。", "過境巴士來回都要過海關，護照和 e-visa 影本隨身帶。"], "stay": "Puerto Iguazú：Loi Suites Iguazú 或 Iguazú Grand（建議、可改）", "stops": [["巴西側伊瓜蘇國家公園", -25.6572, -54.4578], ["魔鬼咽喉觀景台", -25.6872, -54.4446], ["Parque das Aves 飛鳥園", -25.6139, -54.4794], ["Foz do Iguaçu 市區", -25.5469, -54.5882], ["Puerto Iguazú 市區", -25.5972, -54.5786]]}, {"day": "D4", "place": "伊瓜蘇 → El Calafate", "title": "Day 4　伊瓜蘇 → 布宜諾斯艾利斯 → El Calafate", "tags": [["✈️ 國內線", "blue"], ["移動日", "green"]], "transport": "IGR → 布宜諾斯艾利斯（約 2 小時）→ 轉 AEP→FTE 下午班次（時刻依星期而定，訂票時確認）。IGR→FTE 沒有直飛，全程約 6–8 小時。EZE→FTE 直飛約 3 小時 20 分（表定，實際約 2 小時 50 分），例如 AR1838 EZE 04:10→FTE 07:30（週二／週四）、AR1840 早上班次，票價約 US$79 起。", "timeline": [["08:00", "飯店出發 → IGR 機場", 0], ["10:00", "IGR → 布宜諾斯艾利斯（約 2 小時）", 0], ["下午", "AEP → FTE（下午班次，時刻依星期而定）", 1], ["傍晚", "抵達 El Calafate → 飯店放行李", 0], ["19:00", "El Calafate 市區晚餐（羊肉是招牌）", 0]], "notes": ["D4 是純移動日，不排行程，留給轉機延誤的緩衝。", "布宜諾斯艾利斯有兩個機場：EZE（國際線）和 AEP（國內線），轉機要預留至少 3 小時。", "El Calafate 海拔不高、氣候比 El Chaltén 溫和，先在這裡適應巴塔哥尼亞的風。"], "stay": "El Calafate：Hotel Kosten Aike 或 Posada Los Álamos（建議、可改）", "stops": [["伊瓜蘇 IGR", -25.7373, -54.4734], ["布宜諾斯艾利斯 AEP", -34.5592, -58.4156], ["El Calafate FTE", -50.2803, -72.0531], ["El Calafate 市區", -50.337, -72.2648]]}, {"day": "D5", "place": "El Calafate", "title": "Day 5　莫雷諾冰川 Perito Moreno", "tags": [["冰川", "blue"], ["世界遺產", "yellow"], ["步道＋遊船", "green"]], "transport": "El Calafate → 莫雷諾冰川（巴士約 1.5 小時，80 公里）。冰川步道系統約 4 公里（多條木棧道，2–3 小時），可加購遊船近距離看冰川崩落。門票：Los Glaciares 國家公園北區外國成人 ARS 50,000／天（2026 年），線上買。", "timeline": [["08:00", "巴士 El Calafate → 莫雷諾冰川", 0], ["09:30", "冰川步道：中央陽台看冰川正面（60 公尺冰牆）", 1], ["11:30", "下層步道走到湖邊（最近距離看冰面）", 1], ["13:00", "遊船近距離看冰川（可選，自費，約 1 小時）", 1], ["14:30", "步道上層＋休息，看冰川崩落（運氣好的話）", 0], ["16:30", "巴士回 El Calafate", 0], ["18:30", "市區晚餐", 0]], "notes": ["莫雷諾冰川是世界少數還在前進的冰川，冰牆高 60 公尺、寬 5 公里，崩落時像打雷一樣。", "這裡的門票和 El Chaltén 是同一個國家公園（Los Glaciares），但北區和南區分開售票，各買各的。", "風很大，保暖層＋防風外套；遊船不一定每天開，看天氣。"], "stay": "El Calafate：Hotel Kosten Aike 或 Posada Los Álamos（建議、可改）", "stops": [["El Calafate 市區", -50.337, -72.2648], ["莫雷諾冰川", -50.4833, -73.0514], ["阿根廷湖 Lago Argentino", -50.337, -72.2648]]}, {"day": "D6", "place": "El Calafate → El Chaltén", "title": "Day 6　巴士進 El Chaltén ＋ 神鷹觀景台", "tags": [["巴士", "green"], ["登山小鎮", "yellow"]], "transport": "巴士 El Calafate → El Chaltén 約 3 小時（215 公里，全程鋪裝路面），一天 7 班（08:00、10:00、11:00、12:30、15:00、16:30、18:00），單程 ARS 70,000（約 US$43–50，2026 年 10 月價）＋車站費。Cal Tur、Chaltén Travel、TAQSA 三家營運。", "timeline": [["08:00", "巴士 El Calafate → El Chaltén", 1], ["10:40", "抵達 El Chaltén → 飯店放行李", 0], ["11:30", "鎮上散步＋午餐（登山小鎮只有幾條街）", 0], ["14:00", "Mirador de los Cóndores 神鷹觀景台（2 公里，1–1.5 小時）", 1], ["16:00", "Mirador de las Águilas 老鷹觀景台（可續走）", 0], ["18:30", "El Chaltén 晚餐＋超市補給（登山糧食、水）", 0]], "notes": ["El Chaltén 是阿根廷的登山首都，Fitz Roy 和 Cerro Torre 的登山口都在鎮上，走出旅館就是步道。", "這天是適應日：下午只走短程觀景台，D7、D8 才是重頭戲。", "鎮上戶外用品店和超市都有，但選擇不多，特殊裝備在 El Calafate 先買好。"], "stay": "El Chaltén：Hostel Rancho Grande（床位 US$18–35）或 Hostería El Puma（US$90–180，9.4 分）（建議、可改）", "stops": [["El Calafate 巴士站", -50.337, -72.2648], ["El Chaltén", -49.3317, -72.8862], ["Mirador de los Cóndores", -49.335, -72.875], ["Mirador de las Águilas", -49.3333, -72.87]]}, {"day": "D7", "place": "El Chaltén", "title": "Day 7　Fitz Roy・Laguna de los Tres", "tags": [["健行", "coral"], ["22 公里", "yellow"], ["必爬", "coral"]], "transport": "從鎮上北端登山口出發，全程不用接駁。Laguna de los Tres 來回約 22 公里、爬升約 800–950 公尺、8–10 小時。前 9 公里平緩（經 Laguna Capri、Poincenot 營地），最後一段是亂石陡坡。", "timeline": [["07:00", "鎮上出發（早一點避開登山塞車）", 0], ["09:00", "Laguna Capri（Fitz Roy 倒影，拍照點）", 1], ["11:00", "Poincenot 營地（最後補水點）", 0], ["12:30", "攻上亂石陡坡 → Laguna de los Tres（Fitz Roy 正下方冰河湖）", 1], ["13:30", "湖邊休息＋午餐（帶便當）", 0], ["14:30", "原路折返（可續走 30 分到 Laguna Sucia）", 0], ["18:00", "回到鎮上，晚餐＋熱水澡", 0]], "notes": ["這是阿根廷巴塔哥尼亞最經典的一天：沿途就能看著 Fitz Roy 越走越近，7 公里處風景就已經超美，不想爬最後陡坡可以折返。", "最後一段亂石坡約 400 公尺爬升，是全天最硬的部分；太晚出門會遇到登山塞車。", "帶足水（2 公升）、食物、保暖層、防水外套；山上沒有補給。"], "stay": "El Chaltén：Hostel Rancho Grande（床位 US$18–35）或 Hostería El Puma（US$90–180，9.4 分）（建議、可改）", "stops": [["El Chaltén 登山口", -49.3317, -72.8862], ["Laguna Capri", -49.33, -72.89], ["Poincenot 營地", -49.32, -72.895], ["Laguna de los Tres", -49.3286, -72.8972], ["Fitz Roy", -49.2714, -72.8865]]}, {"day": "D8", "place": "El Chaltén", "title": "Day 8　Cerro Torre・Laguna Torre", "tags": [["健行", "coral"], ["18 公里", "yellow"]], "transport": "從鎮上西側登山口出發，Laguna Torre 來回約 18 公里、爬升約 300–400 公尺、6–7 小時。沿 Fitz Roy 河谷走，經森林和平坦河谷到 Cerro Torre 山腳的湖，湖面常有冰山漂浮。", "timeline": [["08:00", "鎮上出發 → Laguna Torre 步道", 0], ["10:30", "Mirador del Torre（河谷中段觀景點）", 0], ["12:00", "抵達 Laguna Torre（Cerro Torre＋冰河，湖面有冰山）", 1], ["13:00", "湖邊午餐＋休息", 0], ["14:00", "可續走到 Mirador Maestri（更近看冰河，需多 1–2 小時）", 0], ["16:30", "原路折返", 0], ["18:30", "回到鎮上，晚餐", 0]], "notes": ["比 D7 溫和很多：爬升少一半，沒有陡坡，適合放在 Fitz Roy 的隔天。", "Cerro Torre 是近乎垂直的花崗岩尖塔，山頂有冰蘑菇，技術攀登界的傳奇；天氣好時從湖邊看最清楚。", "這天走完，El Chaltén 兩條經典路線都完成了。"], "stay": "El Chaltén：Hostel Rancho Grande（床位 US$18–35）或 Hostería El Puma（US$90–180，9.4 分）（建議、可改）", "stops": [["El Chaltén 登山口", -49.3317, -72.8862], ["Mirador del Torre", -49.33, -72.92], ["Laguna Torre", -49.3253, -72.9436], ["Cerro Torre", -49.3222, -72.9833]]}, {"day": "D9", "place": "El Chaltén → Puerto Natales", "title": "Day 9　跨國巴士：El Chaltén → Puerto Natales", "tags": [["巴士", "green"], ["跨境", "yellow"], ["移動日", "green"]], "transport": "巴士 El Chaltén 08:00 → El Calafate 約 10:40 → 轉跨國巴士到智利 Puerto Natales，全程約 5–6 小時（含邊境手續）。邊境在 Paso Río Don Guillermo／Cerro Castillo，護照＋智利 SAG 海關申報表（線上先填）；行李在智利側要全部下車掃描。票價約 US$40–55。", "timeline": [["08:00", "巴士 El Chaltén → El Calafate", 1], ["10:40", "抵達 El Calafate，轉跨國巴士", 0], ["中午", "La Esperanza 休息站（廁所＋補給）", 0], ["下午", "邊境：阿根廷 Cancha Carrera 出境 → 智利 Cerro Castillo 入境（約 1 小時）", 0], ["傍晚", "抵達 Puerto Natales → 飯店，晚餐＋整理 W Trek 行李", 0]], "notes": ["⚠️ 這段接駁很緊：El Chaltén→El Calafate 的巴士如果誤點，會趕不上當天的跨國巴士。訂票時務必確認 Calafate→Natales 的出發時間；備案是在 El Calafate 多住一晚，隔天再去 Natales（W Trek 出發日往後順延一天）。", "智利海關很嚴：新鮮蔬果、肉類、乳製品都不能帶進智利，登山糧食在 Natales 當地買。", "Puerto Natales 是百內國家公園的門戶小鎮，戶外用品店、超市、租裝備都在這裡，W Trek 出發前最後補給。"], "stay": "Puerto Natales：Hotel Costaustralis 或 Weskar Patagonian Lodge（建議、可改）", "stops": [["El Chaltén", -49.3317, -72.8862], ["El Calafate", -50.337, -72.2648], ["邊境 Cerro Castillo", -51.25, -72.35], ["Puerto Natales", -51.73, -72.4975]]}, {"day": "D10", "place": "百內・W Trek 第 1 天", "title": "Day 10　W Trek D1：進園 → Paine Grande → Grey", "tags": [["健行", "coral"], ["W Trek", "yellow"], ["遊船", "purple"]], "transport": "巴士 Puerto Natales 07:00 → Pudeto 約 2.5 小時 → Pehoé 湖遊船 Pudeto → Paine Grande 約 30 分（Hielos Patagónicos，約 US$40 單程，先訂票；風大可能停開）。Paine Grande → Refugio Grey 11 公里，4–4.5 小時。", "timeline": [["07:00", "巴士 Puerto Natales → Pudeto（約 2.5 小時）", 0], ["10:30", "遊船 Pudeto → Paine Grande（約 30 分）", 1], ["11:30", "Paine Grande 出發 → Grey（沿 Grey 湖走）", 0], ["13:30", "Laguna Los Patos（湖邊觀景點）", 0], ["16:00", "抵達 Refugio Grey（Grey 冰川山腳）", 1], ["18:00", "山屋晚餐（先訂餐）＋早點睡", 0]], "notes": ["W Trek 從西邊開始：先看 Grey 冰川，最後一天日出看三塔，越走越精彩。", "遊船是這天的關鍵：風大停開的話，要改走陸路或調整行程，出發前一天確認船班。", "Grey 山屋是 Vértice 營運，床位＋餐都要先訂好； rangers 會在入口檢查每晚的訂位紀錄。"], "stay": "Refugio Grey（Vértice，山屋床位）", "stops": [["Puerto Natales", -51.73, -72.4975], ["Pudeto 碼頭", -51.0833, -73.3833], ["Paine Grande", -51.0667, -73.4167], ["Laguna Los Patos", -51.1, -73.4], ["Refugio Grey", -51.15, -73.4167]]}, {"day": "D11", "place": "百內・W Trek 第 2 天", "title": "Day 11　W Trek D2：Grey → Paine Grande", "tags": [["健行", "coral"], ["冰川觀景台", "yellow"]], "transport": "Refugio Grey → Paine Grande 11 公里，約 4–4.5 小時（可選：早上先走 7.5 公里來回的冰川觀景台支線，近看 Grey 冰川正面，再回頭往 Paine Grande）。", "timeline": [["08:00", "Grey 出發 → 冰川觀景台支線（可選，7.5 公里來回）", 1], ["11:00", "回到 Grey 附近 → 往 Paine Grande 出發", 0], ["13:30", "Grey 湖畔（冰山漂浮，拍照點）", 1], ["15:30", "抵達 Paine Grande", 0], ["16:30", "Paine Grande 休息＋湖邊散步", 0], ["18:00", "山屋晚餐", 0]], "notes": ["這天是 W Trek 最輕鬆的一天：距離短、爬升少，剛好讓腿休息，明天是最長的一天。", "Paine Grande 是 W Trek 的交通樞紐：遊船碼頭、山屋、營地都在這裡，人最多也最熱鬧。", "冰川觀景台支線值得走：Grey 冰川正面＋冰山湖，比山屋門口看的更壯觀。"], "stay": "Refugio Paine Grande（Vértice，山屋床位）", "stops": [["Refugio Grey", -51.15, -73.4167], ["Grey 冰川觀景台", -51.1667, -73.4333], ["Grey 湖", -51.1333, -73.4], ["Paine Grande", -51.0667, -73.4167]]}, {"day": "D12", "place": "百內・W Trek 第 3 天", "title": "Day 12　W Trek D3：法國谷 → Los Cuernos", "tags": [["健行", "coral"], ["23 公里", "yellow"], ["最長的一天", "coral"]], "transport": "Paine Grande → 法國谷 Valle del Francés（經 Italiano 檢查站放下大背包，輕裝上谷）→ Mirador Británico → Los Cuernos，全程約 23 公里、8–10 小時，是 W Trek 最長的一天。", "timeline": [["07:30", "Paine Grande 出發（早出發，天黑前要到）", 0], ["09:30", "Italiano 檢查站 → 放下大背包，輕裝進法國谷", 1], ["11:30", "Mirador Francés（懸掛冰川正面）", 1], ["13:00", "Mirador Británico（法國谷盡頭，360 度群峰環繞）", 1], ["14:30", "回 Italiano 取背包 → 往 Los Cuernos", 0], ["17:30", "抵達 Los Cuernos（Cuernos 山腳）", 1], ["18:30", "山屋晚餐", 0]], "notes": ["法國谷是 W Trek 的精華：懸掛冰川、尖塔、花崗岩牆，Británico 觀景台是整條 W 最壯觀的點。", "這天 23 公里、爬升大，是全程最累的一天；早餐吃飽、水帶足（2 公升）、頭燈備著。", "Los Cuernos 不能用爐具，晚餐和早餐要先跟 Las Torres 訂好。"], "stay": "Refugio Los Cuernos（Las Torres，山屋床位）", "stops": [["Paine Grande", -51.0667, -73.4167], ["Italiano 檢查站", -51.1833, -73.3333], ["Mirador Francés", -51.2, -73.3167], ["Mirador Británico", -51.2167, -73.3], ["Los Cuernos", -51.2167, -73.2833]]}, {"day": "D13", "place": "百內・W Trek 第 4 天", "title": "Day 13　W Trek D4：Los Cuernos → Chileno", "tags": [["健行", "coral"], ["湖畔步道", "green"]], "transport": "Los Cuernos → Chileno 約 12 公里、5–6 小時。沿 Nordenskjöld 湖畔走，經 Almirante Nieto 山腳，轉進 Ascencio 谷上行到 Chileno 營地。", "timeline": [["08:30", "Los Cuernos 出發 → 沿湖步道", 0], ["11:00", "Nordenskjöld 湖畔（湖水是土耳其藍）", 1], ["13:00", "午餐（自備乾糧，湖邊休息）", 0], ["14:30", "轉進 Ascencio 谷，上行到 Chileno", 0], ["16:30", "抵達 Chileno 營地", 1], ["18:00", "晚餐（先跟 Las Torres 訂餐）＋早睡，明天凌晨攻三塔", 0]], "notes": ["這天相對輕鬆，是為了明天凌晨攻頂保存體力：Chileno 睡的是營地（沒有山屋），爐具也不能用，餐食先訂好。", "Chileno 是 W Trek 最搶手的營地（離三塔最近），訂位一開就要搶，賣完就只能住山下的 Central，隔天要多走 2 小時。", "晚上把攻頂的東西先打包好：頭燈、保暖層、水、乾糧，凌晨 3–4 點出發。"], "stay": "Chileno 營地（Las Torres，營位＋訂餐）", "stops": [["Los Cuernos", -51.2167, -73.2833], ["Nordenskjöld 湖", -51.2, -73.2333], ["Ascencio 谷", -51.2083, -73.2], ["Chileno 營地", -51.2083, -73.1833]]}, {"day": "D14", "place": "百內・W Trek 第 5 天", "title": "Day 14　W Trek D5：日出三塔 → 出園 → Natales", "tags": [["健行", "coral"], ["日出三塔", "yellow"], ["出園", "green"]], "transport": "Chileno → Mirador Base Torres 日出（來回約 14 公里、爬升約 1,000 公尺，凌晨出發）→ 下山回 Welcome Center → 接駁到 Laguna Amarga → 巴士回 Puerto Natales（約 2 小時）。", "timeline": [["03:30", "頭燈出發 → 爬上三塔前的冰磧石坡", 1], ["06:00", "Mirador Base Torres 日出（陽光打在三塔上變紅色）", 1], ["08:00", "下山回 Chileno → 收帳篷", 0], ["10:30", "Chileno → Welcome Center（下坡約 2 小時）", 0], ["13:00", "接駁 Laguna Amarga → 巴士回 Puerto Natales", 0], ["15:30", "抵達 Puerto Natales → 飯店洗澡＋慶功晚餐", 1]], "notes": ["日出三塔是整趟旅行的壓軸：凌晨摸黑上山，最後一段是碎石陡坡；日出時三塔從灰色變橘紅色，只有幾分鐘。", "天氣決定一切：雲多就看不到日出染紅，但三塔本身還是壯觀；下雨的話就放棄攻頂，直接下山。", "這天走完 W Trek 全程約 71–80 公里，五天四夜，晚上在 Natales 好好吃一頓慶祝。"], "stay": "Puerto Natales：Hotel Costaustralis 或 Weskar Patagonian Lodge（建議、可改）", "stops": [["Chileno 營地", -51.2083, -73.1833], ["Mirador Base Torres", -51.25, -73.15], ["Welcome Center", -51.2, -73.0667], ["Laguna Amarga", -51.0833, -73.0167], ["Puerto Natales", -51.73, -72.4975]]}, {"day": "D15", "place": "Puerto Natales → LAX", "title": "Day 15　回程：Natales → El Calafate → LAX", "tags": [["✈️ 回程", "blue"], ["巴士＋飛機", "green"]], "transport": "巴士 Puerto Natales → El Calafate 約 5–6 小時（含邊境）→ 飛 FTE → EZE（約 3 小時 20 分）→ 轉 EZE → LAX（轉機一次，隔天清晨抵達洛杉磯）。全程約 24 小時，回到 LAX 是第 16 天清晨。", "timeline": [["07:30", "巴士 Puerto Natales → El Calafate（約 5–6 小時）", 0], ["13:30", "抵達 El Calafate → FTE 機場", 0], ["下午", "FTE → EZE（約 3 小時 20 分）", 1], ["晚上", "EZE → LAX（轉機一次，夜航）", 1], ["第 16 天清晨", "抵達洛杉磯 LAX 🎉", 0]], "notes": ["回程是全程最長的一天：巴士＋兩段飛機，約 24 小時；訂票時確認 FTE→EZE 和 EZE→LAX 的銜接，預留至少 3 小時。", "如果不想一天趕完，可以在 El Calafate 多住一晚，隔天再飛（行程變 16 天）。", "15 天走完：伊瓜蘇瀑布、莫雷諾冰川、Fitz Roy、Cerro Torre、W Trek 三塔——南美最經典的三種風景一次看完。"], "stay": "— 行程終點，當晚飛返洛杉磯", "stops": [["Puerto Natales", -51.73, -72.4975], ["El Calafate FTE", -50.2803, -72.0531], ["布宜諾斯艾利斯 EZE", -34.8222, -58.5358], ["洛杉磯 LAX", 33.9416, -118.4085]]}];
+var PRE=["訂機票：去程 LAX → 布宜諾斯艾利斯 EZE（轉機一次，利馬最快）", "訂機票：EZE／AEP → IGR 伊瓜蘇（AR1790 17:35 傍晚班最順）", "訂機票：IGR → 布宜諾斯艾利斯 → FTE（無直飛，約 6–8 小時）", "訂機票：回程 FTE → EZE → LAX（隔天清晨抵達）", "訂 W Trek 山屋：Vértice（Grey、Paine Grande）", "訂 W Trek 山屋：Las Torres（Los Cuernos、Chileno）— Chileno 最先賣完，先搶", "買 Torres del Paine 門票 pasesparques.cl（至少提前 24 小時，2 天以上 CLP 48,500）", "買 Los Glaciares 國家公園門票（線上，北區 ARS 50,000／天）", "買 Iguazu 阿根廷側門票（線上，ARS 60,000，第二天半價）", "辦巴西電子簽證 e-visa（US$80.90，至少提前 10 個工作天）", "訂 El Calafate → El Chaltén 巴士（一天 7 班，ARS 70,000）", "訂 El Calafate → Puerto Natales 跨國巴士（確認 D9 班次，備案多住一晚）", "訂 Puerto Natales → 國家公園巴士（07:00 班次）", "訂 Pehoé 湖遊船 Pudeto → Paine Grande（約 US$40，先訂票）", "訂住宿：Iguazu 3 晚、El Calafate 2 晚、El Chaltén 3 晚、Puerto Natales 2 晚", "查 EZE→AEP 機場轉接（D1 預留 3 小時以上）", "查惡魔之喉開放狀況（iguazuargentina.com）", "買旅平險＋不便險", "護照效期確認（6 個月以上；阿根廷／智利美國護照免簽；巴西需 e-visa）", "辦 eSIM／網卡（阿根廷＋智利＋巴西三國）"];
+var PACK=["護照＋機票／訂位紀錄截圖（W Trek 每晚訂位都要給 rangers 看）", "信用卡（帶兩張備用，偏遠地區備小額現金 ARS／CLP）", "登山鞋（Fitz Roy＋W Trek 都要穿，磨合過的）", "防水外套＋雨褲（巴塔哥尼亞風雨說來就來，伊瓜蘇也很濕）", "保暖層（百內早晚只有幾度，Chileno 凌晨攻頂很冷）", "登山杖（Laguna de los Tres 下坡＋W Trek 長距離用得上）", "遮陽帽＋太陽眼鏡＋防曬乳（南半球紫外線強，冰川反光更刺眼）", "水壺（2 公升，山上沒有補給）", "頭燈（D14 凌晨攻三塔必備）", "行動電源＋充電器＋萬用轉接頭（阿根廷、智利、巴西插頭都不同）", "耳機", "輕便背包（每日健行用）", "防水袋（伊瓜蘇＋冰川遊船，手機相機防水用）", "登山糧食（能量棒、堅果，W Trek 午餐自備）"];
+var NEAR=[["🍽️", "餐廳", "餐廳"], ["☕", "咖啡店", "咖啡店"], ["🛒", "超市", "超市"], ["💊", "藥局", "藥局"], ["🥾", "戶外用品", "戶外用品"], ["🍞", "麵包店", "麵包店"], ["🚻", "廁所", "廁所"], ["🧺", "洗衣", "洗衣"], ["💱", "換錢所", "換錢所"], ["🎁", "紀念品", "紀念品"]];
+
+/* ---------- 小工具 ---------- */
+function $(id){return document.getElementById(id);}
+function store(k,v){try{localStorage.setItem('pt15_'+k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem('pt15_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function mapsUrl(lat,lng){return 'https://www.google.com/maps/search/?api=1&query='+lat+','+lng;}
+/* ---------- 頂端選單 ---------- */
+document.querySelectorAll('#nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#nav button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    document.querySelectorAll('section').forEach(function(s){s.classList.remove('on');});
+    var sec=$('sec-'+b.getAttribute('data-sec'));
+    sec.classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+/* ---------- 每日行程 ---------- */
+var curDay=0, depDate=load('dep',null);
+function dayDate(i){
+  if(!depDate) return '';
+  var d=new Date(depDate+'T00:00:00');
+  d.setDate(d.getDate()+i);
+  var w=['日','一','二','三','四','五','六'][d.getDay()];
+  return (d.getMonth()+1)+'/'+d.getDate()+'（'+w+'）';
+}
+function renderPills(){
+  var html='';
+  DAYS.forEach(function(d,i){
+    var dt=dayDate(i);
+    html+='<button data-i="'+i+'" class="'+(i===curDay?'on':'')+'">'+d.day+' '+d.place+(dt?'<small>'+dt+'</small>':'')+'</button>';
+  });
+  $('day-pills').innerHTML=html;
+  document.querySelectorAll('#day-pills button').forEach(function(b){
+    b.addEventListener('click',function(){
+      curDay=+b.getAttribute('data-i');
+      renderPills(); renderDay();
+      b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
+    });
+  });
+}
+function renderDay(){
+  var d=DAYS[curDay], dt=dayDate(curDay);
+  var h='<div class="card"><h3>'+esc(d.title)+(dt?' <span class="small">'+dt+'</span>':'')+'</h3><div>';
+  d.tags.forEach(function(t){h+='<span class="tag '+t[1]+'">'+esc(t[0])+'</span>';});
+  h+='</div><p>'+esc(d.transport)+'</p>';
+  h+='<p>🏨 今晚住宿：<b>'+esc(d.stay)+'</b></p>';
+  h+='<ul class="tl">';
+  d.timeline.forEach(function(t){
+    h+='<li><span class="t">'+esc(t[0])+'</span>'+esc(t[1])+(t[2]?'<span class="must">★ 必去</span>':'')+'</li>';
+  });
+  h+='</ul>';
+  d.notes.forEach(function(n){h+='<div class="note">💡 '+esc(n)+'</div>';});
+  h+='<div class="stops">📍 這天路線：';
+  h+=d.stops.map(function(s){
+    return '<a href="'+mapsUrl(s[1],s[2])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>';
+  }).join(' → ');
+  h+='<br><span class="small">點地名開 Google 地圖。</span></div></div>';
+  $('day-body').innerHTML=h;
+}
+/* ---------- 倒數＋阿根廷時間 ---------- */
+function tick(){
+  var now=new Date();
+  try{
+    $('jptime').textContent=new Intl.DateTimeFormat('zh-TW',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
+  }catch(e){$('jptime').textContent='–';}
+  if(!depDate) return;
+  var target=new Date(depDate+'T00:00:00');
+  var diff=target-now;
+  if(diff<=0){
+    $('cd-d').textContent='0';$('cd-h').textContent='0';$('cd-m').textContent='0';$('cd-s').textContent='0';
+    $('cd-label').textContent='出發日到了，旅途愉快！';
+    return;
+  }
+  var s=Math.floor(diff/1000);
+  $('cd-d').textContent=Math.floor(s/86400);
+  $('cd-h').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');
+  $('cd-m').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');
+  $('cd-s').textContent=String(s%60).padStart(2,'0');
+  var t=new Date(depDate+'T00:00:00');
+  $('cd-label').textContent='距離出發（'+(t.getMonth()+1)+'/'+t.getDate()+'）還有';
+}
+$('dep-date').addEventListener('change',function(){
+  depDate=this.value||null;
+  store('dep',depDate);
+  renderPills(); renderDay(); tick();
+  if(!depDate) $('cd-label').textContent='還沒設定出發日，點上面選一天，倒數就開始跑。';
+});
+/* ---------- 航班填寫 ---------- */
+function editFlight(label,key){
+  var old=load(key,'');
+  var v=prompt(label+'（例如：AR1772，07:50 EZE → 09:45 IGR）',old||'');
+  if(v===null) return;
+  store(key,v);
+  showFlight(key);
+}
+function showFlight(key){
+  var v=load(key,'');
+  $(key).innerHTML=v?('✈️ '+esc(v)):'';
+}
+/* ---------- 清單 ---------- */
+function renderCheck(listId,countId,barId,items,key){
+  var done=load(key,{});
+  var ul=$(listId), n=0;
+  ul.innerHTML='';
+  items.forEach(function(text,i){
+    var li=document.createElement('li');
+    if(done[i]){li.className='done'; n++;}
+    li.innerHTML='<span class="box">'+(done[i]?'✓':'')+'</span><span class="txt">'+esc(text)+'</span>';
+    li.addEventListener('click',function(){
+      done[i]=!done[i];
+      store(key,done);
+      renderCheck(listId,countId,barId,items,key);
+    });
+    ul.appendChild(li);
+  });
+  $(countId).textContent='已完成 '+n+'/'+items.length;
+  $(barId).style.width=Math.round(n/items.length*100)+'%';
+}
+/* ---------- 找我附近的 ---------- */
+(function(){
+  var g=$('near-grid'), html='';
+  NEAR.forEach(function(n){
+    html+='<a href="https://www.google.com/maps/search/'+encodeURIComponent(n[2])+'" target="_blank" rel="noopener"><span class="ic">'+n[0]+'</span>'+n[1]+'</a>';
+  });
+  g.innerHTML=html;
+})();
+/* ---------- 貨幣換算 ---------- */
+function curCalc(pre){
+  var v=parseFloat($(pre+'-in').value), r=parseFloat($(pre+'-rate').value);
+  if(isNaN(v)||isNaN(r)){ $(pre+'-out').textContent=''; return; }
+  $(pre+'-out').textContent='≈ US$ '+Math.round(v*r).toLocaleString('en-US');
+  store('rate-'+pre,r);
+}
+['ars','clp','brl'].forEach(function(pre){
+  $(pre+'-in').addEventListener('input',function(){curCalc(pre);});
+  $(pre+'-rate').addEventListener('input',function(){curCalc(pre);});
+});
+/* ---------- 啟動 ---------- */
+(function init(){
+  if(depDate) $('dep-date').value=depDate;
+  ['ars','clp','brl'].forEach(function(pre){
+    var r=load('rate-'+pre,null); if(r!==null) $(pre+'-rate').value=r;
+  });
+  renderPills(); renderDay();
+  renderCheck('pre-list','pre-count','pre-bar',PRE,'pre');
+  renderCheck('pack-list','pack-count','pack-bar',PACK,'pack');
+  showFlight('flight-out'); showFlight('flight-back');
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
